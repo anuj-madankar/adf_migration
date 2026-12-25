@@ -1,0 +1,64 @@
+{
+	"name": "Exec_SQL_Incremental_Pipeline",
+	"properties": {
+		"activities": [
+			{
+				"name": "Child Pipeline store procedure",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [
+					{
+						"name": "TableSchema",
+						"value": "@pipeline().parameters.TableSchema"
+					},
+					{
+						"name": "TableName",
+						"value": "@pipeline().parameters.TableName"
+					},
+					{
+						"name": "WatermarkColumn",
+						"value": "@pipeline.parameters.WatermarkColumn"
+					}
+				],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "Child Pipeline Store procedure",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"TableSchema": {
+							"value": "@pipeline().parameters.TableSchema",
+							"type": "Expression"
+						},
+						"TableName": {
+							"value": "@pipeline().parameters.TableName",
+							"type": "Expression"
+						},
+						"WatermarkColumn": {
+							"value": "@pipeline().parameters.WatermarkColumn",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"parameters": {
+			"TableSchema": {
+				"type": "string"
+			},
+			"TableName": {
+				"type": "string"
+			},
+			"WatermarkColumn": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-06T19:13:28Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

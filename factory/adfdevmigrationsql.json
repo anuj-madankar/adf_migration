@@ -1,0 +1,16 @@
+{
+	"name": "adfdevmigrationsql",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "e9491f7e-525a-4197-8820-2a357e3a3111",
+		"tenantId": "a85b7b20-105a-487b-ae0d-ac08686359b3"
+	}
+}
